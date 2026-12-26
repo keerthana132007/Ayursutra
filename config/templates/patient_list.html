@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ayursutra - Patient List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+
+    <h1 class="text-primary fw-bold mb-4">Ayursutra - Patient List</h1>
+    <p class="text-muted">
+    Total Patients: <strong>{{ patient_count }}</strong>
+</p>
+
+    <a href="/register/" class="btn btn-success mb-3">Register New Patient</a>
+    <form method="GET" class="mb-3">
+    <input type="text" name="search" class="form-control"
+    value="{{ request.GET.search }}"
+           placeholder="Search by patient name or phone number">
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+    <a href="{% url 'patient_list' %}" class="btn btn-secondary mt-2">Clear</a>
+</form>
+
+    <hr>
+
+    <table class="table table-bordered table-striped table-hover shadow-sm mt-3">
+        <tr>
+            <th>Patient ID</th>
+            <th>Full Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone Number</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.patient_id }}</td>
+            <td>{{ patient.full_name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>{{ patient.phone_number }}</td>
+            <td>{{ patient.address }}</td>
+            <td>
+    <a href="{% url 'patient_edit' patient.patient_id %}" class="btn btn-primary btn-sm">
+        Edit
+    </a>
+    <a href="{% url 'patient_delete' patient.patient_id %}" class="btn btn-danger btn-sm">
+    Delete
+</a>
+</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No patients found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+</body>
+</html>

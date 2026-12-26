@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Therapy List - Ayursutra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1 class="text-primary fw-bold mb-4">Ayursutra - Therapy List</h1>
+
+    <a href="/therapy-register/" class="btn btn-success mb-3">
+        Register New Therapy
+    </a>
+
+    <table class="table table-bordered table-striped table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Therapy ID</th>
+                <th>Therapy Name</th>
+                <th>Description</th>
+                <th>Duration (Minutes)</th>
+                <th>Cost (₹)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for therapy in therapies %}
+            <tr>
+                <td>{{ therapy.therapy_id }}</td>
+                <td>{{ therapy.therapy_name }}</td>
+                <td>{{ therapy.description }}</td>
+                <td>{{ therapy.duration }}</td>
+                <td>{{ therapy.cost }}</td>
+                <td>
+    <a href="{% url 'therapy_edit' therapy.therapy_id %}"
+       class="btn btn-primary btn-sm">Edit</a>
+       <a href="{% url 'therapy_delete' therapy.therapy_id %}"
+   class="btn btn-danger btn-sm">Delete</a>
+</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No therapies found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/patients/" class="btn btn-secondary">Back to Patient List</a>
+</div>
+
+</body>
+</html>

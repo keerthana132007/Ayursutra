@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ayursutra - Patient Registration</title>
+</head>
+<body>
+
+    <h1>Ayursutra</h1>
+    <h2>Patient Registration Form</h2>
+
+    <form method="POST">
+    {% csrf_token %}
+        <label>Full Name:</label>
+        <input type="text" name="full_name" required>
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="1" max="120" required>
+        <br><br>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <br><br>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone_number" pattern="[0-9]{10}" maxlength="10" required>
+        <br><br>
+
+        <label>Address:</label>
+        <textarea name="address" required></textarea>
+        <br><br>
+
+        <label>Medical History:</label>
+        <textarea name="medical_history"></textarea>
+        <br><br>
+
+        <button type="submit">Register Patient</button>
+    </form>
+
+</body>
+</html>
